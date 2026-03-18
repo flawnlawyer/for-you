@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,700&family=Crimson+Pro:ital,wght@1,200;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="cursor"></div>
+<div class="ambient"></div>
+<div class="vignette"></div>
+<canvas id="c"></canvas>
+
+<div class="scene">
+  <div class="bouquet" id="bouquet">
+    <div id="rc"></div>
+
+    <svg class="wsvg" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="wg" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%"   stop-color="#0a0a0a"/>
+          <stop offset="30%"  stop-color="#181818"/>
+          <stop offset="50%"  stop-color="#1f1f1f"/>
+          <stop offset="70%"  stop-color="#161616"/>
+          <stop offset="100%" stop-color="#0c0c0c"/>
+        </linearGradient>
+        <linearGradient id="rg" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%"   stop-color="#a00c36"/>
+          <stop offset="50%"  stop-color="#e0185e"/>
+          <stop offset="100%" stop-color="#900a30"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Main cone -->
+      <polygon points="180,60 328,60 256,356 104,356" fill="url(#wg)"/>
+      <!-- Left deep shadow -->
+      <polygon points="104,60 148,60 134,356 104,356" fill="#080808"/>
+      <!-- Right deep shadow -->
+      <polygon points="256,60 300,60 256,356 240,356" fill="#0a0a0a"/>
+      <!-- Inner crease lines -->
+      <line x1="158" y1="60" x2="146" y2="356" stroke="#282828" stroke-width="1" opacity=".7"/>
+      <line x1="202" y1="60" x2="214" y2="356" stroke="#222" stroke-width="1" opacity=".6"/>
+      <line x1="230" y1="60" x2="234" y2="356" stroke="#1e1e1e" stroke-width=".8" opacity=".5"/>
+      <!-- Top fold left -->
+      <polygon points="104,60 154,60 148,88 100,74" fill="#272727"/>
+      <!-- Top fold right -->
+      <polygon points="256,60 206,60 212,88 260,74" fill="#222"/>
+      <!-- Subtle gloss on wrap -->
+      <polygon points="180,60 220,60 212,200 172,200" fill="rgba(255,255,255,.018)"/>
+
+      <!-- Leaves left -->
+      <ellipse cx="78" cy="92"  rx="36" ry="11" fill="#1c421c" transform="rotate(-50 78 92)" opacity=".92"/>
+      <ellipse cx="55" cy="114" rx="28" ry="9"  fill="#163216" transform="rotate(-65 55 114)" opacity=".85"/>
+      <ellipse cx="36" cy="138" rx="20" ry="7"  fill="#102010" transform="rotate(-75 36 138)" opacity=".7"/>
+      <!-- Leaf veins left -->
+      <line x1="102" y1="70" x2="54" y2="110" stroke="#0a1a0a" stroke-width=".8" opacity=".5"/>
+      <!-- Leaves right -->
+      <ellipse cx="282" cy="92"  rx="36" ry="11" fill="#1c421c" transform="rotate(50 282 92)" opacity=".92"/>
+      <ellipse cx="305" cy="114" rx="28" ry="9"  fill="#163216" transform="rotate(65 305 114)" opacity=".85"/>
+      <ellipse cx="324" cy="138" rx="20" ry="7"  fill="#102010" transform="rotate(75 324 138)" opacity=".7"/>
+
+      <!-- Ribbon streams -->
+      <polygon points="162,104 178,104 210,356 188,356" fill="#c81044"/>
+      <polygon points="198,104 182,104 150,356 172,356" fill="#a80c38"/>
+      <!-- Ribbon highlight -->
+      <polygon points="165,104 172,104 200,356 190,356" fill="#f0206a" opacity=".38"/>
+
+      <!-- Bow — left petal outer -->
+      <ellipse cx="145" cy="103" rx="38" ry="15" fill="#be1040" transform="rotate(-25 145 103)"/>
+      <ellipse cx="144" cy="96"  rx="19" ry="8"  fill="#9a0c34" transform="rotate(-30 144 96)"/>
+      <!-- Bow — right petal outer -->
+      <ellipse cx="215" cy="103" rx="38" ry="15" fill="#be1040" transform="rotate(25 215 103)"/>
+      <ellipse cx="216" cy="96"  rx="19" ry="8"  fill="#9a0c34" transform="rotate(30 216 96)"/>
+      <!-- Bow — left petal inner highlight -->
+      <ellipse cx="148" cy="99"  rx="22" ry="7"  fill="#e01858" transform="rotate(-22 148 99)" opacity=".4"/>
+      <ellipse cx="212" cy="99"  rx="22" ry="7"  fill="#e01858" transform="rotate(22 212 99)" opacity=".4"/>
+      <!-- Bow center knot -->
+      <ellipse cx="180" cy="106" rx="18" ry="13" fill="#840a2c"/>
+      <ellipse cx="178" cy="102" rx="9"  ry="5"  fill="#aa1040" opacity=".55"/>
+      <!-- Center knot shadow -->
+      <ellipse cx="182" cy="111" rx="10" ry="4"  fill="#480614" opacity=".6"/>
+
+      <!-- Gift card -->
+      <rect x="157" y="64" width="46" height="30" rx="3" fill="#f0ebe0"/>
+      <rect x="159" y="66" width="42" height="26" rx="2" fill="#f8f4ec"/>
+      <line x1="163" y1="73" x2="197" y2="73" stroke="#cec8bc" stroke-width=".9"/>
+      <line x1="163" y1="79" x2="197" y2="79" stroke="#cec8bc" stroke-width=".9"/>
+      <line x1="163" y1="85" x2="188" y2="85" stroke="#cec8bc" stroke-width=".9"/>
+      <circle cx="196" cy="70" r="3" fill="#e01858" opacity=".65"/>
+    </svg>
+  </div>
+
+  <div class="msg">
+    <span class="sub">for you,</span>
+    <h1>my <em>love</em></h1>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
